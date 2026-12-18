@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Vaultify - Secure cloud document storage, versioning, sharing and collaboration for teams and individuals.">
+  <title>Vaultify | Secure Document Storage & Collaboration</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📁</text></svg>">
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <a href="index.html" class="brand">
+          <span class="brand-icon">📁</span>
+          <span class="brand-name">Vaultify</span>
+        </a>
+        <button class="icon-btn" id="sidebarToggle" aria-label="Toggle sidebar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+        </button>
+      </div>
+
+      <button class="upload-btn" id="uploadBtn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        Upload
+      </button>
+
+      <nav class="nav">
+        <div class="nav-group">
+          <span class="nav-label">Storage</span>
+          <a href="index.html" class="nav-link active">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+            My Drive
+          </a>
+          <a href="pages/shared.html" class="nav-link">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            Shared with me
+          </a>
+          <a href="pages/recent.html" class="nav-link">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Recent
+          </a>
+          <a href="pages/starred.html" class="nav-link">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            Starred
+          </a>
+          <a href="pages/trash.html" class="nav-link">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+            Trash
+          </a>
+        </div>
+        <div class="nav-group">
+          <span class="nav-label">Tools</span>
+          <a href="pages/versions.html" class="nav-link">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            Version History
+          </a>
+          <a href="pages/sharing.html" class="nav-link">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+            Sharing & Links
+          </a>
+          <a href="pages/search.html" class="nav-link">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            Advanced Search
+          </a>
+        </div>
+        <div class="nav-group">
+          <span class="nav-label">Account</span>
+          <a href="pages/storage.html" class="nav-link">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+            Storage Usage
+          </a>
+          <a href="pages/security.html" class="nav-link">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Security
+          </a>
+          <a href="pages/pricing.html" class="nav-link">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            Plans
+          </a>
+          <a href="pages/settings.html" class="nav-link">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            Settings
+          </a>
+        </div>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="storage-meter">
+          <div class="meter-bar"><div class="meter-fill" style="width:62%"></div></div>
+          <div class="meter-text"><span>62.4 GB used</span><span>of 100 GB</span></div>
+        </div>
+        <div class="user-chip">
+          <div class="avatar">JD</div>
+          <div class="user-meta">
+            <strong>Jordan Lee</strong>
+            <span>Pro Plan</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <div class="main">
+      <header class="topbar">
+        <div class="search-wrap">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          <input type="search" id="searchInput" placeholder="Search files, folders, people...">
+          <kbd>⌘K</kbd>
+        </div>
+        <div class="top-actions">
+          <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme">
+            <svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            <svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+          <button class="icon-btn" id="viewToggle" title="Toggle view" aria-label="Toggle grid/list">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          </button>
+          <button class="btn primary" id="newFolderBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/><line x1="12" y1="11" x2="12" y2="17"/><line x1="9" y1="14" x2="15" y2="14"/></svg>
+            New Folder
+          </button>
+        </div>
+      </header>
+
+      <div class="content">
+        <div class="page-head">
+          <div>
+            <h1>My Drive</h1>
+            <p class="muted">All your files and folders in one secure place</p>
+          </div>
+          <div class="breadcrumbs">
+            <a href="index.html">My Drive</a>
+            <span>/</span>
+            <span class="current">Home</span>
+          </div>
+        </div>
+
+        <!-- Quick stats -->
+        <div class="stats-row">
+          <div class="stat">
+            <div class="stat-icon blue">📄</div>
+            <div>
+              <div class="stat-val" data-count="1842">1,842</div>
+              <div class="stat-lbl">Documents</div>
+            </div>
+          </div>
+          <div class="stat">
+            <div class="stat-icon green">🖼️</div>
+            <div>
+              <div class="stat-val" data-count="634">634</div>
+              <div class="stat-lbl">Images</div>
+            </div>
+          </div>
+          <div class="stat">
+            <div class="stat-icon purple">📊</div>
+            <div>
+              <div class="stat-val" data-count="218">218</div>
+              <div class="stat-lbl">Spreadsheets</div>
+            </div>
+          </div>
+          <div class="stat">
+            <div class="stat-icon orange">📁</div>
+            <div>
+              <div class="stat-val" data-count="96">96</div>
+              <div class="stat-lbl">Folders</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Toolbar -->
+        <div class="toolbar">
+          <div class="filters">
+            <button class="chip active" data-filter="all">All</button>
+            <button class="chip" data-filter="folder">Folders</button>
+            <button class="chip" data-filter="doc">Documents</button>
+            <button class="chip" data-filter="image">Images</button>
+            <button class="chip" data-filter="pdf">PDFs</button>
+          </div>
+          <div class="sort">
+            <select id="sortSelect">
+              <option value="name">Name</option>
+              <option value="modified" selected>Last modified</option>
+              <option value="size">Size</option>
+              <option value="type">Type</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- File grid -->
+        <div class="file-grid" id="fileGrid">
+          <!-- populated by JS -->
+        </div>
+
+        <!-- Empty state (hidden by default) -->
+        <div class="empty hidden" id="emptyState">
+          <div class="empty-icon">📂</div>
+          <h3>No files here yet</h3>
+          <p>Upload files or create a folder to get started</p>
+          <button class="btn primary" id="emptyUpload">Upload files</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Upload modal -->
+  <div class="modal-bg" id="uploadModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Upload files</h3>
+        <button class="icon-btn" id="closeUpload">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="dropzone" id="dropzone">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <p>Drag & drop files here</p>
+          <span class="muted">or click to browse</span>
+          <input type="file" id="fileInput" multiple hidden>
+        </div>
+        <div class="upload-list" id="uploadList"></div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn ghost" id="cancelUpload">Cancel</button>
+        <button class="btn primary" id="startUpload">Upload</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- New folder modal -->
+  <div class="modal-bg" id="folderModal">
+    <div class="modal small">
+      <div class="modal-head">
+        <h3>New folder</h3>
+        <button class="icon-btn" id="closeFolder">&times;</button>
+      </div>
+      <div class="modal-body">
+        <label class="field">
+          <span>Folder name</span>
+          <input type="text" id="folderName" placeholder="Untitled folder" autofocus>
+        </label>
+      </div>
+      <div class="modal-foot">
+        <button class="btn ghost" id="cancelFolder">Cancel</button>
+        <button class="btn primary" id="createFolder">Create</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Context / preview panel -->
+  <div class="preview-panel" id="previewPanel">
+    <div class="preview-head">
+      <h4 id="previewTitle">File preview</h4>
+      <button class="icon-btn" id="closePreview">&times;</button>
+    </div>
+    <div class="preview-body" id="previewBody"></div>
+    <div class="preview-actions">
+      <button class="btn ghost" id="previewDownload">Download</button>
+      <button class="btn ghost" id="previewShare">Share</button>
+      <button class="btn danger" id="previewDelete">Delete</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/app.js"></script>
+  <script src="js/drive.js"></script>
+</body>
+</html>
